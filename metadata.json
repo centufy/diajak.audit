@@ -1,0 +1,6 @@
+{
+  "name": "Diajak",
+  "description": "Diajak (Social Activity Marketplace): pengguna membuat aktivitas (Ajakan), pengguna lain mengikuti aktivitas (Diajak), dan peserta membuat ulasan (Jejak).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
