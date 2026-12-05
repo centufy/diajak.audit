@@ -50,7 +50,7 @@ fun SearchOutlineIcon(
   tint: Color,
   modifier: Modifier = Modifier,
   size: Dp = 20.dp,
-  strokeWidth: Dp = 1.9.dp,
+  strokeWidth: Dp = 1.8.dp,
 ) {
   Canvas(modifier = modifier.size(size)) {
     val s = this.size.width / 24f
@@ -105,7 +105,7 @@ fun HeartIcon(
   filled: Boolean,
   modifier: Modifier = Modifier,
   size: Dp = 24.dp,
-  strokeWidth: Dp = 2.0.dp,
+  strokeWidth: Dp = 1.8.dp,
   outlineColor: Color = tint,
 ) {
   Canvas(modifier = modifier.size(size)) {
@@ -354,7 +354,7 @@ fun PlusIcon(
   tint: Color,
   modifier: Modifier = Modifier,
   size: Dp = 20.dp,
-  strokeWidth: Dp = 2.0.dp,
+  strokeWidth: Dp = 1.8.dp,
 ) {
   Canvas(modifier = modifier.size(size)) {
     val s = this.size.width / 24f
@@ -381,7 +381,7 @@ fun SendOutlineIcon(
   tint: Color,
   modifier: Modifier = Modifier,
   size: Dp = 22.dp,
-  strokeWidth: Dp = 1.9.dp,
+  strokeWidth: Dp = 1.8.dp,
 ) {
   Canvas(modifier = modifier.size(size)) {
     val s = this.size.width / 24f

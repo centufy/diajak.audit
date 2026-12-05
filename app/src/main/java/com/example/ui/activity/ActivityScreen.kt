@@ -714,7 +714,7 @@ private fun TraceTimelineCard(
             ) {
               repeat(traceReview.rating.coerceIn(1, 5)) {
                 RatingStarIcon(
-                  tint = DiajakTheme.colors.accent,
+                  tint = DiajakTheme.colors.textPrimary,
                   size = 18.dp,
                 )
               }

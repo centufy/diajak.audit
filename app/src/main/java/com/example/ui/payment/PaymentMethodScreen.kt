@@ -33,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -289,15 +288,14 @@ private fun PaymentMethodRow(
 private fun CustomPaymentRadio(
   selected: Boolean,
 ) {
-  val unselectedBorderColor = Color(0xFF8E8E93)
   Box(
     modifier = Modifier
       .size(24.dp)
       .clip(CircleShape)
       .background(DiajakTheme.colors.background)
       .border(
-        width = if (selected) 2.dp else 1.5.dp,
-        color = if (selected) DiajakTheme.colors.darkPrimary else unselectedBorderColor,
+        width = if (selected) 2.dp else DiajakTheme.sizes.hairline,
+        color = if (selected) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.textSecondary,
         shape = CircleShape,
       ),
     contentAlignment = Alignment.Center,

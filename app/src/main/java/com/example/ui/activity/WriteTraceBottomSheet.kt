@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -39,10 +40,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.softClickable
@@ -91,31 +90,27 @@ fun WriteTraceBottomSheetContent(
       .navigationBarsPadding()
       .imePadding()
       .pointerInput(Unit) { detectTapGestures { /* consume taps inside sheet */ } }
-      .padding(
-        start = DiajakTheme.spacing.screenHorizontal,
-        end = DiajakTheme.spacing.screenHorizontal,
-        top = DiajakTheme.spacing.lg,
-        bottom = DiajakTheme.spacing.screenBottom,
-      )
+      .padding(bottom = DiajakTheme.spacing.screenBottom)
       .testTag("write_trace_bottom_sheet"),
   ) {
     // Sheet Header
     Row(
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = DiajakTheme.spacing.screenHorizontal)
+        .padding(top = DiajakTheme.spacing.lg, bottom = DiajakTheme.spacing.md),
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(
         text = stringResource(R.string.write_trace_title),
-        style = DiajakTheme.typography.sectionTitle.copy(
-          fontWeight = FontWeight.ExtraBold,
-          lineHeight = 26.sp,
-        ),
+        style = DiajakTheme.typography.sectionTitle,
       )
 
       CircleIconButton(
         contentDescription = stringResource(R.string.cd_close_write_trace),
         onClick = onDismiss,
+        backgroundColor = DiajakTheme.colors.surfaceSoft,
         modifier = Modifier.testTag("write_trace_close_button"),
       ) {
         CloseXIcon(
@@ -125,7 +120,17 @@ fun WriteTraceBottomSheetContent(
       }
     }
 
-    Spacer(modifier = Modifier.height(DiajakTheme.spacing.sm))
+    HorizontalDivider(
+      thickness = DiajakTheme.sizes.hairline,
+      color = DiajakTheme.colors.border,
+    )
+
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = DiajakTheme.spacing.screenHorizontal)
+        .padding(top = DiajakTheme.spacing.md),
+    ) {
 
     // Selected Event Title
     Text(
@@ -223,7 +228,7 @@ fun WriteTraceBottomSheetContent(
       Spacer(modifier = Modifier.height(6.dp))
       Text(
         text = stringResource(R.string.write_trace_error_empty),
-        style = DiajakTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold),
+        style = DiajakTheme.typography.bottomNavLabel,
         color = DiajakTheme.colors.accent,
         modifier = Modifier.testTag("write_trace_error_text"),
       )
@@ -258,6 +263,7 @@ fun WriteTraceBottomSheetContent(
         color = DiajakTheme.colors.onAccent,
         maxLines = 1,
       )
+    }
     }
   }
 }

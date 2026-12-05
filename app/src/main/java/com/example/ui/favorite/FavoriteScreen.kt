@@ -8,8 +8,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,7 +50,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -399,24 +396,23 @@ fun EventCardGrid(
           .padding(start = 10.dp, top = 10.dp)
           .sizeIn(minWidth = 44.dp)
           .clip(DiajakTheme.radius.badgeAndTileShape)
-          .background(Color.White)
+          .background(DiajakTheme.colors.background)
           .padding(horizontal = 9.dp, vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         Text(
           text = event.monthLabel,
           style = DiajakTheme.typography.photoBadge.copy(fontSize = 11.sp, lineHeight = 13.sp),
-          color = Color(0xFF222222),
+          color = DiajakTheme.colors.textPrimary,
           maxLines = 1,
         )
         Text(
           text = event.dayNumber,
-          style = DiajakTheme.typography.sectionTitle.copy(
+          style = DiajakTheme.typography.profileNameSuccessTitle.copy(
             fontSize = 18.sp,
-            fontWeight = FontWeight.ExtraBold,
             lineHeight = 20.sp,
           ),
-          color = Color(0xFF222222),
+          color = DiajakTheme.colors.textPrimary,
           maxLines = 1,
         )
       }
@@ -428,9 +424,7 @@ fun EventCardGrid(
           .size(48.dp)
           .clip(CircleShape)
           .testTag("favorite_heart_${event.id}")
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClickLabel = stringResource(
               if (event.isFavorite) R.string.cd_favorite_remove else R.string.cd_favorite_add
@@ -440,11 +434,11 @@ fun EventCardGrid(
         contentAlignment = Alignment.Center,
       ) {
         HeartIcon(
-          tint = if (event.isFavorite) DiajakTheme.colors.accent else Color.White,
+          tint = if (event.isFavorite) DiajakTheme.colors.accent else DiajakTheme.colors.onMedia,
           filled = event.isFavorite,
-          outlineColor = Color.White,
+          outlineColor = DiajakTheme.colors.onMedia,
           size = DiajakTheme.sizes.favoriteHeartSize,
-          strokeWidth = 2.0.dp,
+          strokeWidth = 1.8.dp,
           modifier = Modifier.scale(heartScale),
         )
       }

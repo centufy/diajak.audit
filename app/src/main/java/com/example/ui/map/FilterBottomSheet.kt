@@ -3,10 +3,8 @@ package com.example.ui.map
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -38,7 +36,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -51,7 +48,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.CategoryChip
 import com.example.ui.components.CategoryDumbbellIcon
@@ -111,28 +107,32 @@ fun FilterBottomSheetContent(
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .padding(
-          horizontal = DiajakTheme.spacing.screenHorizontal,
-          vertical = DiajakTheme.spacing.md,
-        ),
+        .padding(horizontal = DiajakTheme.spacing.screenHorizontal)
+        .padding(top = DiajakTheme.spacing.lg, bottom = DiajakTheme.spacing.md),
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(
         text = stringResource(R.string.filter_title),
-        style = DiajakTheme.typography.sectionTitle.copy(fontSize = 18.sp, lineHeight = 24.sp),
+        style = DiajakTheme.typography.sectionTitle,
       )
       CircleIconButton(
         contentDescription = stringResource(R.string.cd_close_filter),
         onClick = onDismiss,
+        backgroundColor = DiajakTheme.colors.surfaceSoft,
         modifier = Modifier.testTag("filter_close_button"),
       ) {
         CloseXIcon(
           tint = DiajakTheme.colors.textPrimary,
-          size = 18.dp,
+          size = DiajakTheme.sizes.searchAndChipIconSize,
         )
       }
     }
+
+    HorizontalDivider(
+      thickness = DiajakTheme.sizes.hairline,
+      color = DiajakTheme.colors.border,
+    )
 
     // Scrollable Filter Body
     Column(
@@ -142,7 +142,7 @@ fun FilterBottomSheetContent(
         .padding(horizontal = DiajakTheme.spacing.screenHorizontal),
     ) {
       // Section 1: Kategori
-      Spacer(modifier = Modifier.height(DiajakTheme.spacing.xs))
+      Spacer(modifier = Modifier.height(DiajakTheme.spacing.lg))
       Text(
         text = stringResource(R.string.filter_category_title),
         style = DiajakTheme.typography.sectionTitle,
@@ -509,15 +509,9 @@ private fun DiajakDualRangeSlider(
       modifier = Modifier
         .offset { IntOffset(startOffsetPx.roundToInt(), 0) }
         .size(thumbSize)
-        .shadow(
-          elevation = 4.dp,
-          shape = CircleShape,
-          ambientColor = Color(0x18000000),
-          spotColor = Color(0x1F000000),
-        )
         .clip(CircleShape)
-        .background(Color.White)
-        .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, CircleShape),
+        .background(DiajakTheme.colors.background)
+        .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.darkPrimary, CircleShape),
     )
 
     // End Thumb
@@ -525,15 +519,9 @@ private fun DiajakDualRangeSlider(
       modifier = Modifier
         .offset { IntOffset(endOffsetPx.roundToInt(), 0) }
         .size(thumbSize)
-        .shadow(
-          elevation = 4.dp,
-          shape = CircleShape,
-          ambientColor = Color(0x18000000),
-          spotColor = Color(0x1F000000),
-        )
         .clip(CircleShape)
-        .background(Color.White)
-        .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, CircleShape),
+        .background(DiajakTheme.colors.background)
+        .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.darkPrimary, CircleShape),
     )
   }
 }

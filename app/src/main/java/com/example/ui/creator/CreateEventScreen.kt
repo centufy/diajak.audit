@@ -74,7 +74,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -205,7 +204,7 @@ fun CreateEventScreen(
   }
 
   val validationMessage = stringResource(R.string.create_event_validation_error)
-  val placeholderColor = if (DiajakTheme.colors.isLight) Color(0xFF9A9A9A) else DiajakTheme.colors.textSecondary
+  val placeholderColor = DiajakTheme.colors.textSecondary
   val fieldShape = RoundedCornerShape(DiajakTheme.radius.buttonAndField)
 
   BackHandler(enabled = activePicker == null) {
@@ -325,10 +324,7 @@ fun CreateEventScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
               text = stringResource(R.string.create_event_photo_subtitle, selectedPhotos.size),
-              style = DiajakTheme.typography.body.copy(
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-              ),
+              style = DiajakTheme.typography.body,
               color = DiajakTheme.colors.textSecondary,
               modifier = Modifier.testTag("create_event_photo_subtitle"),
             )
@@ -793,12 +789,7 @@ private fun SectionTitleText(
 ) {
   Text(
     text = text,
-    style = DiajakTheme.typography.sectionTitle.copy(
-      fontWeight = FontWeight.ExtraBold,
-      fontSize = 19.sp,
-      letterSpacing = (-0.3).sp,
-      lineHeight = 24.sp,
-    ),
+    style = DiajakTheme.typography.sectionTitle,
     color = DiajakTheme.colors.textPrimary,
     modifier = modifier,
   )
@@ -809,7 +800,8 @@ private fun AddPhotoDashedTile(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val dashColor = if (DiajakTheme.colors.isLight) Color(0xFF8E8E93) else Color(0xFF7A7A80)
+  val dashColor = DiajakTheme.colors.textSecondary
+  val hairline = DiajakTheme.sizes.hairline
   val tileShape = RoundedCornerShape(16.dp)
 
   Column(
@@ -822,7 +814,7 @@ private fun AddPhotoDashedTile(
       .clip(tileShape)
       .background(DiajakTheme.colors.background)
       .drawBehind {
-        val strokeWidthPx = 1.2.dp.toPx()
+        val strokeWidthPx = hairline.toPx()
         val cornerPx = 16.dp.toPx()
         drawRoundRect(
           color = dashColor,
@@ -850,7 +842,7 @@ private fun AddPhotoDashedTile(
     Spacer(modifier = Modifier.height(6.dp))
     Text(
       text = stringResource(R.string.create_event_add_photo),
-      style = DiajakTheme.typography.changeButtonLabel.copy(fontSize = 14.sp),
+      style = DiajakTheme.typography.chipLabel,
       color = DiajakTheme.colors.textPrimary,
     )
   }
@@ -931,7 +923,7 @@ private fun PhotoDraftCard(
           onClick = onRemove,
         )
         .clip(CircleShape)
-        .background(Color(0xFFFFFFFF))
+        .background(DiajakTheme.colors.background)
         .border(
           width = DiajakTheme.sizes.hairline,
           color = DiajakTheme.colors.border,
@@ -941,7 +933,7 @@ private fun PhotoDraftCard(
       contentAlignment = Alignment.Center,
     ) {
       CloseXIcon(
-        tint = Color(0xFF222222),
+        tint = DiajakTheme.colors.textPrimary,
         size = 14.dp,
       )
     }
@@ -988,7 +980,7 @@ private fun FlatSelectorRow(
         if (isRequired) {
           Text(
             text = " *",
-            style = DiajakTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+            style = DiajakTheme.typography.chipLabel,
             color = DiajakTheme.colors.accent,
             maxLines = 1,
           )
@@ -998,7 +990,7 @@ private fun FlatSelectorRow(
       if (value.isNotBlank()) {
         Text(
           text = value,
-          style = DiajakTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+          style = DiajakTheme.typography.chipLabel,
           color = DiajakTheme.colors.textPrimary,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,

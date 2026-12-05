@@ -59,7 +59,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -515,10 +514,7 @@ private fun WithdrawBalanceBottomSheetContent(
       ) {
         Text(
           text = stringResource(R.string.creator_balance_withdraw_sheet_title),
-          style = DiajakTheme.typography.sectionTitle.copy(
-            fontWeight = FontWeight.ExtraBold,
-            lineHeight = 26.sp,
-          ),
+          style = DiajakTheme.typography.sectionTitle,
           color = DiajakTheme.colors.textPrimary,
           modifier = Modifier.weight(1f),
         )
@@ -676,7 +672,7 @@ private fun WithdrawBalanceBottomSheetContent(
           Spacer(modifier = Modifier.height(6.dp))
           Text(
             text = stringResource(R.string.creator_balance_withdraw_account_error),
-            style = DiajakTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold),
+            style = DiajakTheme.typography.bottomNavLabel,
             color = DiajakTheme.colors.accent,
             modifier = Modifier.testTag("withdraw_account_error"),
           )

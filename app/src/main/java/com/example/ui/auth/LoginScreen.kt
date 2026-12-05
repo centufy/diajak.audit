@@ -49,7 +49,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -61,7 +60,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -325,7 +323,10 @@ private fun LoginHangTagsIllustration() {
         Column {
           Text(
             text = stringResource(R.string.login_tag_back_title),
-            style = DiajakTheme.typography.eventTitle.copy(fontWeight = FontWeight.ExtraBold),
+            style = DiajakTheme.typography.profileNameSuccessTitle.copy(
+              fontSize = 17.sp,
+              lineHeight = 21.sp,
+            ),
             color = DiajakTheme.colors.textSecondary,
           )
           Spacer(modifier = Modifier.height(2.dp))
@@ -344,12 +345,6 @@ private fun LoginHangTagsIllustration() {
         .offset(x = 26.dp, y = (-6).dp)
         .rotate(6f)
         .size(width = 200.dp, height = 248.dp)
-        .shadow(
-          elevation = 8.dp,
-          shape = cardShape,
-          ambientColor = Color(0x18000000),
-          spotColor = Color(0x1F000000),
-        )
         .clip(cardShape)
         .drawBehind {
           drawRect(
@@ -380,7 +375,10 @@ private fun LoginHangTagsIllustration() {
         Column {
           Text(
             text = stringResource(R.string.login_tag_front_title),
-            style = DiajakTheme.typography.eventTitle.copy(fontWeight = FontWeight.ExtraBold),
+            style = DiajakTheme.typography.profileNameSuccessTitle.copy(
+              fontSize = 17.sp,
+              lineHeight = 21.sp,
+            ),
             color = DiajakTheme.colors.onAccent,
           )
           Spacer(modifier = Modifier.height(2.dp))

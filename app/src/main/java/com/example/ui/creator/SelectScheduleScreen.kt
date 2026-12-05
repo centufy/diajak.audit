@@ -3,9 +3,7 @@ package com.example.ui.creator
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,7 +51,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
@@ -62,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
 import com.example.ui.map.BackChevronIcon
 import com.example.ui.theme.DiajakTheme
 import java.util.Calendar
@@ -225,7 +223,7 @@ fun SelectScheduleScreen(
   val emptyDateMessage = stringResource(R.string.select_schedule_empty_error)
 
   val canGoPrevMonth = displayedMonth > EarliestScheduleMonth
-  val pastDateColor = if (DiajakTheme.colors.isLight) Color(0xFFB8B8B8) else Color(0xFF5A5A5A)
+  val pastDateColor = DiajakTheme.colors.textSecondary.copy(alpha = 0.45f)
 
   val calendarRows = remember(displayedMonth) {
     val leadingEmpty = displayedMonth.firstWeekdayIndex()
@@ -370,11 +368,7 @@ fun SelectScheduleScreen(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
               text = stringResource(R.string.select_schedule_selected_count, selectedDates.size),
-              style = DiajakTheme.typography.eventTitle.copy(
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-              ),
+              style = DiajakTheme.typography.eventTitleSmall,
               color = DiajakTheme.colors.accent,
               modifier = Modifier.testTag("select_schedule_count_label"),
             )
@@ -403,10 +397,7 @@ fun SelectScheduleScreen(
           WeekdayHeaders.forEach { dayName ->
             Text(
               text = dayName,
-              style = DiajakTheme.typography.caption.copy(
-                fontWeight = FontWeight.SemiBold,
-                lineHeight = 18.sp,
-              ),
+              style = DiajakTheme.typography.caption,
               color = DiajakTheme.colors.textSecondary,
               textAlign = TextAlign.Center,
               modifier = Modifier.weight(1f),
@@ -447,15 +438,9 @@ fun SelectScheduleScreen(
                     Box(
                       modifier = Modifier
                         .size(40.dp)
-                        .clip(CircleShape)
-                        .background(
-                          if (isSelected) DiajakTheme.colors.accent else Color.Transparent,
-                        )
                         .then(
                           if (!isPast) {
-                            Modifier.clickable(
-                              interactionSource = remember(date) { MutableInteractionSource() },
-                              indication = null,
+                            Modifier.softClickable(
                               role = Role.Checkbox,
                               onClick = {
                                 selectedDates = if (isSelected) {
@@ -469,15 +454,22 @@ fun SelectScheduleScreen(
                             Modifier
                           },
                         )
+                        .clip(CircleShape)
+                        .background(
+                          if (isSelected) DiajakTheme.colors.accent else Color.Transparent,
+                        )
                         .testTag("schedule_day_${date.year}_${date.month}_${date.day}"),
                       contentAlignment = Alignment.Center,
                     ) {
                       Text(
                         text = dayNumber.toString(),
-                        style = DiajakTheme.typography.body.copy(
-                          fontWeight = if (isPast) FontWeight.Medium else FontWeight.Bold,
-                          textDecoration = if (isPast) TextDecoration.LineThrough else TextDecoration.None,
-                        ),
+                        style = when {
+                          isPast -> DiajakTheme.typography.body.copy(
+                            textDecoration = TextDecoration.LineThrough,
+                          )
+                          isSelected -> DiajakTheme.typography.chipLabel
+                          else -> DiajakTheme.typography.body
+                        },
                         color = when {
                           isPast -> pastDateColor
                           isSelected -> DiajakTheme.colors.onAccent
@@ -502,10 +494,7 @@ fun SelectScheduleScreen(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text = stringResource(R.string.select_schedule_start_time),
-              style = DiajakTheme.typography.body.copy(
-                fontSize = 14.sp,
-                lineHeight = 18.sp,
-              ),
+              style = DiajakTheme.typography.body,
               color = DiajakTheme.colors.textSecondary,
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -521,10 +510,7 @@ fun SelectScheduleScreen(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text = stringResource(R.string.select_schedule_end_time),
-              style = DiajakTheme.typography.body.copy(
-                fontSize = 14.sp,
-                lineHeight = 18.sp,
-              ),
+              style = DiajakTheme.typography.body,
               color = DiajakTheme.colors.textSecondary,
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -586,7 +572,7 @@ private fun TimeDrumPicker(
 
       Text(
         text = ":",
-        style = DiajakTheme.typography.eventTitle.copy(fontSize = 18.sp),
+        style = DiajakTheme.typography.eventTitle,
         color = DiajakTheme.colors.textPrimary,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(horizontal = 2.dp),
@@ -662,9 +648,8 @@ private fun DrumWheelColumn(
         modifier = Modifier
           .fillMaxWidth()
           .height(itemHeight)
-          .clickable(
-            interactionSource = remember(index) { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
+            role = Role.Button,
             onClick = {
               onValueSelected(value)
               coroutineScope.launch {
@@ -676,11 +661,8 @@ private fun DrumWheelColumn(
       ) {
         Text(
           text = String.format(Locale.ROOT, "%02d", value),
-          style = DiajakTheme.typography.eventTitle.copy(
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-            fontSize = if (isSelected) 17.sp else 16.sp,
-          ),
-          color = DiajakTheme.colors.textPrimary,
+          style = if (isSelected) DiajakTheme.typography.eventTitle else DiajakTheme.typography.body,
+          color = if (isSelected) DiajakTheme.colors.textPrimary else DiajakTheme.colors.textSecondary,
           textAlign = TextAlign.Center,
         )
       }

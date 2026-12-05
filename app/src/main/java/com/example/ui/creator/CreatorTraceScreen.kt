@@ -55,7 +55,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -322,11 +321,7 @@ private fun CreatorTraceReviewBlock(
   onReplyClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val emptyStarTint = if (DiajakTheme.colors.isLight) {
-    Color(0xFFD0D0D0)
-  } else {
-    Color(0xFF4A4A4A)
-  }
+  val emptyStarTint = DiajakTheme.colors.border
 
   Column(
     modifier = modifier.testTag("creator_trace_item_${review.id}"),
@@ -351,7 +346,7 @@ private fun CreatorTraceReviewBlock(
         Text(
           text = review.authorInitial,
           style = DiajakTheme.typography.eventTitle,
-          color = Color.White,
+          color = DiajakTheme.colors.onMedia,
         )
       }
 
@@ -413,8 +408,7 @@ private fun CreatorTraceReviewBlock(
         text = stringResource(
           if (expanded) R.string.detail_show_less else R.string.detail_show_more,
         ),
-        style = DiajakTheme.typography.body.copy(
-          fontWeight = FontWeight.SemiBold,
+        style = DiajakTheme.typography.chipLabel.copy(
           textDecoration = TextDecoration.Underline,
         ),
         color = DiajakTheme.colors.textPrimary,
@@ -440,7 +434,7 @@ private fun CreatorTraceReviewBlock(
       ) {
         Text(
           text = stringResource(R.string.creator_trace_creator_reply_label),
-          style = DiajakTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
+          style = DiajakTheme.typography.bottomNavLabel,
           color = DiajakTheme.colors.textSecondary,
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -524,10 +518,7 @@ private fun CreatorTraceReplyBottomSheetContent(
       ) {
         Text(
           text = stringResource(R.string.creator_trace_reply_sheet_title, reviewerName),
-          style = DiajakTheme.typography.sectionTitle.copy(
-            fontWeight = FontWeight.ExtraBold,
-            lineHeight = 26.sp,
-          ),
+          style = DiajakTheme.typography.sectionTitle,
           color = DiajakTheme.colors.textPrimary,
           modifier = Modifier.weight(1f),
         )
@@ -602,7 +593,7 @@ private fun CreatorTraceReplyBottomSheetContent(
           Spacer(modifier = Modifier.height(6.dp))
           Text(
             text = stringResource(R.string.creator_trace_reply_empty_error),
-            style = DiajakTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold),
+            style = DiajakTheme.typography.bottomNavLabel,
             color = DiajakTheme.colors.accent,
             modifier = Modifier.testTag("creator_trace_reply_error_text"),
           )

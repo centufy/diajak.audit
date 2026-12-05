@@ -163,10 +163,7 @@ fun SelectCategoryScreen(
 
         Text(
           text = stringResource(R.string.select_category_hint),
-          style = DiajakTheme.typography.body.copy(
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-          ),
+          style = DiajakTheme.typography.body,
           color = DiajakTheme.colors.textSecondary,
         )
       }

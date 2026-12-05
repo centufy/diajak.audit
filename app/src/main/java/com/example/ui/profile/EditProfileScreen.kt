@@ -44,7 +44,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
@@ -348,7 +347,7 @@ private fun EditProfileMultilineField(
               Text(
                 text = placeholder,
                 style = DiajakTheme.typography.body,
-                color = Color(0xFF9A9A9A),
+                color = DiajakTheme.colors.textSecondary,
               )
             }
             innerTextField()

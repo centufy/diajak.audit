@@ -1,8 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +16,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,16 +74,14 @@ fun AppBottomNav(
         val strokeWidth =
           if (isSelected) DiajakTheme.sizes.bottomNavStrokeActive
           else DiajakTheme.sizes.bottomNavStrokeInactive
-        val interactionSource = remember(item.id) { MutableInteractionSource() }
 
         Column(
           modifier = Modifier
             .weight(1f)
             .testTag("bottom_nav_${item.id}")
             .semantics { this.selected = isSelected }
-            .clickable(
-              interactionSource = interactionSource,
-              indication = null,
+            .softClickable(
+              scaleDown = 0.96f,
               role = Role.Tab,
               onClick = { onSelect(item.id) },
             ),

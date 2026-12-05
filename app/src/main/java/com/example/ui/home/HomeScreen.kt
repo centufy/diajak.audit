@@ -50,7 +50,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -67,7 +66,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -327,9 +325,7 @@ private fun HomeStickySearchBar(
         modifier = Modifier
           .size(28.dp)
           .clip(CircleShape)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClick = onSearchSubmit,
           ),
@@ -385,9 +381,7 @@ private fun HomeStickySearchBar(
           modifier = Modifier
             .size(32.dp)
             .clip(CircleShape)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = { onQueryChange("") },
             )
@@ -487,23 +481,20 @@ private fun HomeEventCard(
           )
           .sizeIn(minWidth = 48.dp)
           .clip(DiajakTheme.radius.badgeAndTileShape)
-          .background(Color.White)
+          .background(DiajakTheme.colors.background)
           .padding(horizontal = 10.dp, vertical = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         Text(
           text = event.monthLabel,
           style = DiajakTheme.typography.photoBadge.copy(fontSize = 12.sp, lineHeight = 14.sp),
-          color = Color(0xFF222222),
+          color = DiajakTheme.colors.textPrimary,
           maxLines = 1,
         )
         Text(
           text = event.dayNumber,
-          style = DiajakTheme.typography.sectionTitle.copy(
-            fontWeight = FontWeight.ExtraBold,
-            lineHeight = 22.sp,
-          ),
-          color = Color(0xFF222222),
+          style = DiajakTheme.typography.profileNameSuccessTitle.copy(lineHeight = 22.sp),
+          color = DiajakTheme.colors.textPrimary,
           maxLines = 1,
         )
       }
@@ -516,9 +507,7 @@ private fun HomeEventCard(
           .size(48.dp)
           .clip(CircleShape)
           .testTag("favorite_button_${event.id}")
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClickLabel = stringResource(
               if (event.isFavorite) R.string.cd_favorite_remove else R.string.cd_favorite_add
@@ -528,11 +517,11 @@ private fun HomeEventCard(
         contentAlignment = Alignment.Center,
       ) {
         HeartIcon(
-          tint = if (event.isFavorite) DiajakTheme.colors.accent else Color.White,
+          tint = if (event.isFavorite) DiajakTheme.colors.accent else DiajakTheme.colors.onMedia,
           filled = event.isFavorite,
-          outlineColor = Color.White,
+          outlineColor = DiajakTheme.colors.onMedia,
           size = DiajakTheme.sizes.favoriteHeartSize,
-          strokeWidth = 2.0.dp,
+          strokeWidth = 1.8.dp,
           modifier = Modifier.scale(heartScale),
         )
       }

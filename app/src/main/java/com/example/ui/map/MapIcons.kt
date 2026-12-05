@@ -23,7 +23,7 @@ fun BackChevronIcon(
 ) {
   Canvas(modifier = modifier.size(size)) {
     val s = this.size.width / 24f
-    val stroke = Stroke(width = 2.1.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+    val stroke = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
     val path = Path().apply {
       moveTo(14.8f * s, 5.5f * s)
       lineTo(8.5f * s, 12f * s)
@@ -96,7 +96,7 @@ fun CloseXIcon(
 ) {
   Canvas(modifier = modifier.size(size)) {
     val s = this.size.width / 24f
-    val stroke = 2.1.dp.toPx()
+    val stroke = 1.8.dp.toPx()
     drawLine(
       color = tint,
       start = Offset(6f * s, 6f * s),

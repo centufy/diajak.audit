@@ -3,6 +3,7 @@ package com.example.ui.profile
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,8 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -204,14 +203,9 @@ fun ProfileScreen(
                     role = Role.Button,
                     onClick = onEditProfileClick,
                   )
-                  .shadow(
-                    elevation = 4.dp,
-                    shape = CircleShape,
-                    ambientColor = Color(0x18000000),
-                    spotColor = Color(0x1F000000),
-                  )
                   .clip(CircleShape)
                   .background(DiajakTheme.colors.background)
+                  .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, CircleShape)
                   .semantics { contentDescription = cameraBadgeCd }
                   .testTag("profile_camera_button"),
                 contentAlignment = Alignment.Center,
@@ -393,12 +387,6 @@ fun ProfileScreen(
             .softClickable(
               role = Role.Button,
               onClick = onSwitchToCreatorMode,
-            )
-            .shadow(
-              elevation = 6.dp,
-              shape = CircleShape,
-              ambientColor = Color(0x18000000),
-              spotColor = Color(0x1F000000),
             )
             .clip(CircleShape)
             .background(DiajakTheme.colors.darkPrimary)

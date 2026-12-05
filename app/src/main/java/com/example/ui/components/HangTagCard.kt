@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -76,12 +75,6 @@ fun HangTagCard(
       modifier = Modifier
         .fillMaxWidth()
         .padding(top = cardTopOffset)
-        .shadow(
-          elevation = 16.dp,
-          shape = cardShape,
-          ambientColor = Color(0x18000000),
-          spotColor = Color(0x1F000000),
-        )
         .clip(cardShape)
         .background(DiajakTheme.colors.background)
         .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, cardShape),
@@ -129,7 +122,7 @@ fun HangTagCard(
             .padding(top = DiajakTheme.sizes.tagHoleTopOffset)
             .size(DiajakTheme.sizes.tagRingDiameter)
             .clip(CircleShape)
-            .background(Color.White)
+            .background(DiajakTheme.colors.background)
             .border(
               width = DiajakTheme.sizes.tagRingBorder,
               color = DiajakTheme.colors.tagHoleRing,

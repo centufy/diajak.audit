@@ -34,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -107,7 +106,7 @@ fun SelectBenefitScreen(
     }
   }
 
-  val placeholderColor = if (DiajakTheme.colors.isLight) Color(0xFF9A9A9A) else DiajakTheme.colors.textSecondary
+  val placeholderColor = DiajakTheme.colors.textSecondary
   val fieldShape = RoundedCornerShape(DiajakTheme.radius.buttonAndField)
 
   BackHandler(onBack = onBackClick)
@@ -196,10 +195,7 @@ fun SelectBenefitScreen(
 
         Text(
           text = stringResource(R.string.select_benefit_hint),
-          style = DiajakTheme.typography.body.copy(
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-          ),
+          style = DiajakTheme.typography.body,
           color = DiajakTheme.colors.textSecondary,
         )
 

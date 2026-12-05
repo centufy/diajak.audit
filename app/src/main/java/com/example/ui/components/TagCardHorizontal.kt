@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -52,12 +51,6 @@ fun TagCardHorizontal(
       .softClickable(
         role = Role.Button,
         onClick = onTagClick,
-      )
-      .shadow(
-        elevation = 10.dp,
-        shape = cardShape,
-        ambientColor = Color(0x18000000),
-        spotColor = Color(0x1F000000),
       )
       .clip(cardShape)
       .background(DiajakTheme.colors.background)
@@ -105,7 +98,7 @@ fun TagCardHorizontal(
             .padding(start = 14.dp)
             .size(DiajakTheme.sizes.tagRingDiameter)
             .clip(CircleShape)
-            .background(Color.White)
+            .background(DiajakTheme.colors.background)
             .border(
               width = DiajakTheme.sizes.tagRingBorder,
               color = DiajakTheme.colors.tagHoleRing,

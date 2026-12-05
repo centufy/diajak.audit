@@ -38,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -47,7 +46,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -308,11 +306,12 @@ fun ReviewScreen(
                 ) {
                   Text(
                     text = "−",
-                    style = DiajakTheme.typography.eventTitle.copy(
-                      fontSize = 18.sp,
-                      fontWeight = FontWeight.Medium,
-                    ),
-                    color = if (canDecrease) DiajakTheme.colors.textPrimary else Color(0xFFB8B8B8),
+                    style = DiajakTheme.typography.eventTitle.copy(fontSize = 18.sp),
+                    color = if (canDecrease) {
+                      DiajakTheme.colors.textPrimary
+                    } else {
+                      DiajakTheme.colors.textSecondary.copy(alpha = 0.4f)
+                    },
                   )
                 }
 
@@ -344,11 +343,12 @@ fun ReviewScreen(
                 ) {
                   Text(
                     text = "+",
-                    style = DiajakTheme.typography.eventTitle.copy(
-                      fontSize = 18.sp,
-                      fontWeight = FontWeight.Medium,
-                    ),
-                    color = if (canIncrease) DiajakTheme.colors.textPrimary else Color(0xFFB8B8B8),
+                    style = DiajakTheme.typography.eventTitle.copy(fontSize = 18.sp),
+                    color = if (canIncrease) {
+                      DiajakTheme.colors.textPrimary
+                    } else {
+                      DiajakTheme.colors.textSecondary.copy(alpha = 0.4f)
+                    },
                   )
                 }
               }

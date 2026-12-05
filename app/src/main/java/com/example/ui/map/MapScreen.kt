@@ -51,7 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -78,7 +77,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -418,22 +416,14 @@ private fun MinimalistMapCanvas(
     // Subtle Map Area Labels
     Text(
       text = stringResource(R.string.map_area_tanah_abang),
-      style = DiajakTheme.typography.overlineLabel.copy(
-        fontWeight = FontWeight.Bold,
-        fontSize = 12.sp,
-        letterSpacing = 1.6.sp,
-      ),
-      color = Color(0xFF7B7F7D),
+      style = DiajakTheme.typography.overlineLabel,
+      color = DiajakTheme.colors.textSecondary,
       modifier = Modifier.offset(x = mapWidth * 0.64f, y = mapHeight * 0.255f),
     )
     Text(
       text = stringResource(R.string.map_area_senayan),
-      style = DiajakTheme.typography.overlineLabel.copy(
-        fontWeight = FontWeight.Bold,
-        fontSize = 12.sp,
-        letterSpacing = 1.6.sp,
-      ),
-      color = Color(0xFF7B7F7D),
+      style = DiajakTheme.typography.overlineLabel,
+      color = DiajakTheme.colors.textSecondary,
       modifier = Modifier.offset(x = mapWidth * 0.51f, y = mapHeight * 0.405f),
     )
   }
@@ -453,22 +443,16 @@ private fun FloatingMapSearchBar(
 ) {
   val focusRequester = remember { FocusRequester() }
   val keyboardController = LocalSoftwareKeyboardController.current
-  val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
+  val floatingGlassBg = DiajakTheme.colors.background.copy(alpha = 0.94f)
 
   Row(
     modifier = modifier
       .fillMaxWidth()
       .height(52.dp)
       .onGloballyPositioned { onBoundsChanged(it.boundsInWindow()) }
-      .shadow(
-        elevation = 4.dp,
-        shape = CircleShape,
-        ambientColor = Color(0x18000000),
-        spotColor = Color(0x1F000000),
-      )
       .clip(CircleShape)
       .background(floatingGlassBg)
-      .border(DiajakTheme.sizes.hairline, Color(0x1A000000), CircleShape)
+      .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, CircleShape)
       .padding(horizontal = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -538,9 +522,7 @@ private fun FloatingMapSearchBar(
         modifier = Modifier
           .size(32.dp)
           .clip(CircleShape)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClick = onClearSearch,
           )
@@ -561,7 +543,7 @@ private fun FloatingMapSearchBar(
       modifier = Modifier.testTag("map_filter_button"),
     ) {
       FilterSlidersIcon(
-        tint = DiajakTheme.colors.accent,
+        tint = DiajakTheme.colors.textPrimary,
         size = DiajakTheme.sizes.searchAndChipIconSize,
       )
     }
@@ -583,34 +565,25 @@ private fun MapCategoryChipsRow(
       items = MapCategory.entries,
       key = { it.id },
     ) { category ->
-      Box(
-        modifier = Modifier.shadow(
-          elevation = 2.dp,
-          shape = CircleShape,
-          ambientColor = Color(0x18000000),
-          spotColor = Color(0x1F000000),
-        ),
-      ) {
-        CategoryChip(
-          label = category.label,
-          selected = category == selectedCategory,
-          onClick = { onSelectCategory(category) },
-          inactiveIconTint = DiajakTheme.colors.textPrimary,
-          modifier = Modifier.testTag("map_category_chip_${category.id}"),
-          icon = { tint ->
-            val iconSize = DiajakTheme.sizes.searchAndChipIconSize
-            when (category) {
-              MapCategory.ALL -> CategoryGridIcon(tint = tint, size = iconSize)
-              MapCategory.FITNESS -> CategoryDumbbellIcon(tint = tint, size = iconSize)
-              MapCategory.RUNNING -> CategoryStopwatchIcon(tint = tint, size = iconSize)
-              MapCategory.SPORTS -> CategorySportsPentagonIcon(tint = tint, size = iconSize)
-              MapCategory.ESPORT -> CategoryEsportIcon(tint = tint, size = iconSize)
-              MapCategory.HIKING -> CategoryHikingIcon(tint = tint, size = iconSize)
-              MapCategory.CREATIVE -> CategoryCreativeIcon(tint = tint, size = iconSize)
-            }
-          },
-        )
-      }
+      CategoryChip(
+        label = category.label,
+        selected = category == selectedCategory,
+        onClick = { onSelectCategory(category) },
+        inactiveIconTint = DiajakTheme.colors.textPrimary,
+        modifier = Modifier.testTag("map_category_chip_${category.id}"),
+        icon = { tint ->
+          val iconSize = DiajakTheme.sizes.searchAndChipIconSize
+          when (category) {
+            MapCategory.ALL -> CategoryGridIcon(tint = tint, size = iconSize)
+            MapCategory.FITNESS -> CategoryDumbbellIcon(tint = tint, size = iconSize)
+            MapCategory.RUNNING -> CategoryStopwatchIcon(tint = tint, size = iconSize)
+            MapCategory.SPORTS -> CategorySportsPentagonIcon(tint = tint, size = iconSize)
+            MapCategory.ESPORT -> CategoryEsportIcon(tint = tint, size = iconSize)
+            MapCategory.HIKING -> CategoryHikingIcon(tint = tint, size = iconSize)
+            MapCategory.CREATIVE -> CategoryCreativeIcon(tint = tint, size = iconSize)
+          }
+        },
+      )
     }
   }
 }
@@ -641,7 +614,7 @@ private fun MapPricePin(
   val yPos = (containerHeightPx * yFraction - pinSize.height / 2f)
     .coerceIn(0f, (containerHeightPx - pinSize.height).coerceAtLeast(0f))
 
-  val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
+  val floatingGlassBg = DiajakTheme.colors.background.copy(alpha = 0.94f)
 
   Box(
     modifier = modifier
@@ -652,19 +625,13 @@ private fun MapPricePin(
         role = Role.Button,
         onClick = onClick,
       )
-      .shadow(
-        elevation = if (selected) 6.dp else 4.dp,
-        shape = CircleShape,
-        ambientColor = Color(0x18000000),
-        spotColor = Color(0x1F000000),
-      )
       .clip(CircleShape)
       .background(if (selected) DiajakTheme.colors.accent else floatingGlassBg)
       .then(
         if (selected) {
           Modifier
         } else {
-          Modifier.border(DiajakTheme.sizes.hairline, Color(0x1A000000), CircleShape)
+          Modifier.border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, CircleShape)
         },
       )
       .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -702,14 +669,9 @@ private fun FloatingEventPreviewCard(
         role = Role.Button,
         onClick = onClick,
       )
-      .shadow(
-        elevation = 8.dp,
-        shape = DiajakTheme.radius.largeCardShape,
-        ambientColor = Color(0x18000000),
-        spotColor = Color(0x1F000000),
-      )
       .clip(DiajakTheme.radius.largeCardShape)
       .background(DiajakTheme.colors.background)
+      .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, DiajakTheme.radius.largeCardShape)
       .padding(DiajakTheme.spacing.md)
       .testTag("map_preview_card"),
   ) {
@@ -735,9 +697,7 @@ private fun FloatingEventPreviewCard(
             .size(40.dp)
             .clip(CircleShape)
             .testTag("map_preview_favorite")
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClickLabel = stringResource(
                 if (event.isFavorite) R.string.cd_favorite_remove else R.string.cd_favorite_add
@@ -747,11 +707,11 @@ private fun FloatingEventPreviewCard(
           contentAlignment = Alignment.Center,
         ) {
           HeartIcon(
-            tint = if (event.isFavorite) DiajakTheme.colors.accent else Color.White,
+            tint = if (event.isFavorite) DiajakTheme.colors.accent else DiajakTheme.colors.onMedia,
             filled = event.isFavorite,
-            outlineColor = Color.White,
+            outlineColor = DiajakTheme.colors.onMedia,
             size = 20.dp,
-            strokeWidth = 2.0.dp,
+            strokeWidth = 1.8.dp,
             modifier = Modifier.scale(heartScale),
           )
         }
@@ -801,14 +761,9 @@ private fun MapEmptyResultsBanner(
 ) {
   Row(
     modifier = modifier
-      .shadow(
-        elevation = 8.dp,
-        shape = DiajakTheme.radius.largeCardShape,
-        ambientColor = Color(0x18000000),
-        spotColor = Color(0x1F000000),
-      )
       .clip(DiajakTheme.radius.largeCardShape)
       .background(DiajakTheme.colors.background)
+      .border(DiajakTheme.sizes.hairline, DiajakTheme.colors.border, DiajakTheme.radius.largeCardShape)
       .padding(DiajakTheme.spacing.md),
     horizontalArrangement = Arrangement.SpaceBetween,
     verticalAlignment = Alignment.CenterVertically,

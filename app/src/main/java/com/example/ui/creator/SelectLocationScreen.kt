@@ -84,7 +84,7 @@ fun SelectLocationScreen(
   val latFormatted = remember(latitude) { String.format(Locale.US, "%.5f", latitude) }
   val lngFormatted = remember(longitude) { String.format(Locale.US, "%.5f", longitude) }
 
-  val placeholderColor = if (DiajakTheme.colors.isLight) Color(0xFF9A9A9A) else DiajakTheme.colors.textSecondary
+  val placeholderColor = DiajakTheme.colors.textSecondary
   val fieldShape = RoundedCornerShape(DiajakTheme.radius.buttonAndField)
   val sheetShape = RoundedCornerShape(
     topStart = DiajakTheme.radius.bottomSheetTop,
@@ -102,7 +102,7 @@ fun SelectLocationScreen(
   Box(
     modifier = modifier
       .fillMaxSize()
-      .background(if (DiajakTheme.colors.isLight) Color(0xFFFAF9F6) else Color(0xFF1A1A1D)),
+      .background(DiajakTheme.colors.background),
   ) {
     // 1. Interactive Minimalist Grid Map Canvas (Full Screen)
     InteractiveLocationGridMap(
@@ -154,8 +154,8 @@ fun SelectLocationScreen(
           .height(DiajakTheme.sizes.headerHeight),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
-        val floatingGlassBorder = Color(0x1A000000)
+        val floatingGlassBg = DiajakTheme.colors.background.copy(alpha = 0.92f)
+        val floatingGlassBorder = DiajakTheme.colors.border
 
         CircleIconButton(
           contentDescription = stringResource(R.string.cd_back),
@@ -208,7 +208,7 @@ fun SelectLocationScreen(
         ) {
           Text(
             text = stringResource(R.string.select_location_near_me),
-            style = DiajakTheme.typography.changeButtonLabel.copy(fontSize = 14.sp),
+            style = DiajakTheme.typography.chipLabel,
             color = DiajakTheme.colors.textPrimary,
             maxLines = 1,
           )
@@ -241,10 +241,7 @@ fun SelectLocationScreen(
             latFormatted,
             lngFormatted,
           ),
-          style = DiajakTheme.typography.body.copy(
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-          ),
+          style = DiajakTheme.typography.body,
           color = DiajakTheme.colors.textSecondary,
           modifier = Modifier.testTag("select_location_coord_label"),
         )
@@ -338,8 +335,9 @@ private fun InteractiveLocationGridMap(
   onTapMap: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val bgColor = if (DiajakTheme.colors.isLight) Color(0xFFFAF9F6) else Color(0xFF1A1A1D)
-  val gridColor = if (DiajakTheme.colors.isLight) Color(0xFFEEEEEC) else Color(0xFF2B2B30)
+  val bgColor = DiajakTheme.colors.background
+  val gridColor = DiajakTheme.colors.border.copy(alpha = 0.65f)
+  val hairline = DiajakTheme.sizes.hairline
 
   Canvas(
     modifier = modifier
@@ -356,7 +354,7 @@ private fun InteractiveLocationGridMap(
     drawRect(color = bgColor)
 
     val step = 56.dp.toPx()
-    val lineStroke = 1.dp.toPx()
+    val lineStroke = hairline.toPx()
     val offsetX = ((panOffset.x % step) + step) % step
     val offsetY = ((panOffset.y % step) + step) % step
 
