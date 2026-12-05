@@ -67,7 +67,7 @@ import com.example.ui.components.softClickable
 import com.example.ui.components.softRowClickable
 import com.example.ui.detail.RatingStarIcon
 import com.example.ui.map.CloseXIcon
-import com.example.ui.profile.GearOutlineIcon
+import com.example.ui.profile.MenuLinesIcon
 import com.example.ui.theme.DiajakTheme
 
 @Immutable
@@ -179,9 +179,9 @@ fun CreatorTraceScreen(
               contentDescription = stringResource(R.string.cd_creator_settings),
               modifier = Modifier.testTag("creator_trace_settings_button"),
             ) {
-              GearOutlineIcon(
+              MenuLinesIcon(
                 tint = DiajakTheme.colors.textPrimary,
-                size = 20.dp,
+                size = 22.dp,
               )
             }
           },

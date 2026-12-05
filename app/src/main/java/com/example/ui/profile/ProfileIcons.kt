@@ -163,6 +163,30 @@ fun GearOutlineIcon(
 }
 
 @Composable
+fun MenuLinesIcon(
+  tint: Color,
+  modifier: Modifier = Modifier,
+  size: Dp = 22.dp,
+  strokeWidth: Dp = 1.8.dp,
+) {
+  Canvas(modifier = modifier.size(size)) {
+    val s = this.size.width / 24f
+    val strokePx = strokeWidth.toPx()
+    val startX = 3.8f * s
+    val endX = 20.2f * s
+    listOf(6.5f, 12.0f, 17.5f).forEach { y ->
+      drawLine(
+        color = tint,
+        start = Offset(startX, y * s),
+        end = Offset(endX, y * s),
+        strokeWidth = strokePx,
+        cap = StrokeCap.Round,
+      )
+    }
+  }
+}
+
+@Composable
 fun HelpCircleOutlineIcon(
   tint: Color,
   modifier: Modifier = Modifier,
